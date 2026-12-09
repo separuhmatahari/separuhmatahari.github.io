@@ -92,11 +92,9 @@ html{overflow-x:clip}
 /* Gambar versi telefon: <picture> tidak mengubah susun atur */
 picture{display:contents}
 
-/* Telefon: gambar utama dipaparkan melintang (landskap) di bahagian atas */
+/* Telefon: gambar utama dipusing menegak supaya semua orang kelihatan */
 @media(max-width:760px){
-.hero{background:#1b1a10}
-.hero-photo{inset:auto;top:84px;left:0;right:0;aspect-ratio:4/3;height:auto}
-.hero-photo img{object-position:center 45%;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
-.hero-shade{background:linear-gradient(0deg,#171608b3,transparent 40%)}
-.hero-content{padding-top:calc(84px + 75vw - 30px);padding-bottom:170px}
+.hero-photo img{transform:scale(1.02);object-position:center center}
+.hero-photo img{filter:sepia(.35) saturate(.8) brightness(.62)}
+.hero-shade{background:linear-gradient(90deg,#171608a6,#17160855),linear-gradient(0deg,#171608cc,transparent 60%)}
 }
