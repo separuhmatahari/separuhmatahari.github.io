@@ -11,7 +11,7 @@ const copy = {
     "heroFooter": "stories. people. a little bit of magic.",
     "archiveLabel": "An ongoing collection of our work, 2025—2026",
     "worksEyebrow": "from our living archive",
-    "worksTitle": "selected<br><em>works.</em><span class=\"hand-star\" aria-hidden=\"true\">✳</span>",
+    "worksTitle": "selected<br><em>works.</em><span class=\"hand-star\" aria-hidden=\"true\">✳︎</span>",
     "worksIntro": "An ongoing archive of performances, music, poetry, cultural encounters and shared experiences.",
     "liampType": "Independent theatre",
     "pengatType": "Interdisciplinary theatre",
@@ -45,7 +45,7 @@ const copy = {
     "copyFailed": "Email: separuhmatahari@gmail.com",
     "backTop": "back to the top",
     "dialogContact": "Have a project in mind?",
-    "dialogEmail": "Discuss a collaboration ↗",
+    "dialogEmail": "Discuss a collaboration ↗︎",
     "close": "Close project",
     "openMenu": "Open navigation",
     "closeMenu": "Close navigation",
@@ -99,7 +99,7 @@ const copy = {
     "heroFooter": "cerita. manusia. sedikit magis.",
     "archiveLabel": "Himpunan karya kami, 2025—2026",
     "worksEyebrow": "daripada arkib kami",
-    "worksTitle": "karya<br><em>pilihan.</em><span class=\"hand-star\" aria-hidden=\"true\">✳</span>",
+    "worksTitle": "karya<br><em>pilihan.</em><span class=\"hand-star\" aria-hidden=\"true\">✳︎</span>",
     "worksIntro": "Arkib persembahan, muzik, puisi, pertemuan budaya dan pengalaman bersama yang terus berkembang.",
     "liampType": "Teater bebas",
     "pengatType": "Teater antara disiplin",
@@ -133,7 +133,7 @@ const copy = {
     "copyFailed": "E-mel: separuhmatahari@gmail.com",
     "backTop": "kembali ke atas",
     "dialogContact": "Ada projek untuk dibincangkan?",
-    "dialogEmail": "Bincangkan kolaborasi ↗",
+    "dialogEmail": "Bincangkan kolaborasi ↗︎",
     "close": "Tutup projek",
     "openMenu": "Buka navigasi",
     "closeMenu": "Tutup navigasi",
@@ -849,8 +849,8 @@ const lines=value=>safe(value).replace(/\n/g,'<br>');
 const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function renderProject(key){
  const project=projects[key],detail=project[lang],ui=copy[lang],keys=Object.keys(projects),index=keys.indexOf(key),cover=project.images[0];
- const coverMarkup=cover?`<div class="project-cover ${cover.kind==='photo'?'photo-cover':''}">${pic(cover.src,`alt="${safe(cover.alt[lang])}"`)}</div>`:`<div class="project-cover type-cover" aria-hidden="true"><span>RENGKUH</span><strong>pertemuan<br><em>pertama.</em></strong><small>${safe(ui.rengkuhPosterType)}</small><b>✳</b></div>`;
- document.querySelector('#project-content').innerHTML=`<article><div class="project-intro ${project.title.length>30?'long-title':''}">${coverMarkup}<div><p class="eyebrow">${safe(ui[project.type])}${project.year?' · '+safe(project.year):''}</p><h2 id="dialog-title">${safe(project.title)}</h2><p class="project-synopsis">${safe(detail.synopsis)}</p></div></div><div class="project-detail">${detail.description?`<p class="detail-description">${safe(detail.description)}</p>`:''}<dl class="detail-facts">${detail.facts.map(([term,value])=>`<div><dt>${safe(term)}</dt><dd>${safe(value)}</dd></div>`).join('')}</dl>${detail.stats?`<div class="project-stats">${detail.stats.map(([value,label])=>`<div><strong>${safe(value)}</strong><span>${safe(label)}</span></div>`).join('')}</div>`:''}${project.images.length?`<section class="gallery-section" aria-label="${safe(ui.galleryTitle)}"><div class="gallery-heading"><h3>${safe(ui.galleryTitle)}</h3><p>${safe(ui.galleryHint)}</p></div><div class="project-gallery ${['liamp','rengkuh','borak'].includes(key)?'artwork-gallery':''}">${project.images.map((image,i)=>`<button type="button" class="gallery-image ${safe(image.kind)}" data-gallery-index="${i}" aria-label="${safe(image.alt[lang])}">${pic(image.src,`alt="${safe(image.alt[lang])}" loading="lazy"`)}<span class="gallery-count" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="gallery-expand" aria-hidden="true">↗</span></button>`).join('')}</div></section>`:''}<p class="detail-cta"><span>${safe(ui.dialogContact)}</span><a href="mailto:separuhmatahari@gmail.com?subject=${encodeURIComponent('Project enquiry — '+project.title)}">${safe(ui.dialogEmail)}</a></p><nav class="project-pagination" aria-label="${safe(ui.navWorks)}">${index>0?`<button type="button" data-project-step="${keys[index-1]}"><small>← ${safe(ui.previousProject)}</small><span>${safe(projects[keys[index-1]].title)}</span></button>`:'<span></span>'}${index<keys.length-1?`<button type="button" data-project-step="${keys[index+1]}"><small>${safe(ui.nextProject)} →</small><span>${safe(projects[keys[index+1]].title)}</span></button>`:'<span></span>'}</nav></div></article>`;
+ const coverMarkup=cover?`<div class="project-cover ${cover.kind==='photo'?'photo-cover':''}">${pic(cover.src,`alt="${safe(cover.alt[lang])}"`)}</div>`:`<div class="project-cover type-cover" aria-hidden="true"><span>RENGKUH</span><strong>pertemuan<br><em>pertama.</em></strong><small>${safe(ui.rengkuhPosterType)}</small><b>✳︎</b></div>`;
+ document.querySelector('#project-content').innerHTML=`<article><div class="project-intro ${project.title.length>30?'long-title':''}">${coverMarkup}<div><p class="eyebrow">${safe(ui[project.type])}${project.year?' · '+safe(project.year):''}</p><h2 id="dialog-title">${safe(project.title)}</h2><p class="project-synopsis">${safe(detail.synopsis)}</p></div></div><div class="project-detail">${detail.description?`<p class="detail-description">${safe(detail.description)}</p>`:''}<dl class="detail-facts">${detail.facts.map(([term,value])=>`<div><dt>${safe(term)}</dt><dd>${safe(value)}</dd></div>`).join('')}</dl>${detail.stats?`<div class="project-stats">${detail.stats.map(([value,label])=>`<div><strong>${safe(value)}</strong><span>${safe(label)}</span></div>`).join('')}</div>`:''}${project.images.length?`<section class="gallery-section" aria-label="${safe(ui.galleryTitle)}"><div class="gallery-heading"><h3>${safe(ui.galleryTitle)}</h3><p>${safe(ui.galleryHint)}</p></div><div class="project-gallery ${['liamp','rengkuh','borak'].includes(key)?'artwork-gallery':''}">${project.images.map((image,i)=>`<button type="button" class="gallery-image ${safe(image.kind)}" data-gallery-index="${i}" aria-label="${safe(image.alt[lang])}">${pic(image.src,`alt="${safe(image.alt[lang])}" loading="lazy"`)}<span class="gallery-count" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="gallery-expand" aria-hidden="true">↗︎</span></button>`).join('')}</div></section>`:''}<p class="detail-cta"><span>${safe(ui.dialogContact)}</span><a href="mailto:separuhmatahari@gmail.com?subject=${encodeURIComponent('Project enquiry — '+project.title)}">${safe(ui.dialogEmail)}</a></p><nav class="project-pagination" aria-label="${safe(ui.navWorks)}">${index>0?`<button type="button" data-project-step="${keys[index-1]}"><small>← ${safe(ui.previousProject)}</small><span>${safe(projects[keys[index-1]].title)}</span></button>`:'<span></span>'}${index<keys.length-1?`<button type="button" data-project-step="${keys[index+1]}"><small>${safe(ui.nextProject)} →</small><span>${safe(projects[keys[index+1]].title)}</span></button>`:'<span></span>'}</nav></div></article>`;
 }
 function showProject(key,updateUrl=true){
  if(!projects[key])return;

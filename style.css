@@ -91,3 +91,12 @@ html{overflow-x:clip}
 
 /* Gambar versi telefon: <picture> tidak mengubah susun atur */
 picture{display:contents}
+
+/* Telefon: gambar utama dipaparkan melintang (landskap) di bahagian atas */
+@media(max-width:760px){
+.hero{background:#1b1a10}
+.hero-photo{inset:auto;top:84px;left:0;right:0;aspect-ratio:4/3;height:auto}
+.hero-photo img{object-position:center 45%;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+.hero-shade{background:linear-gradient(0deg,#171608b3,transparent 40%)}
+.hero-content{padding-top:calc(84px + 75vw - 30px);padding-bottom:170px}
+}
